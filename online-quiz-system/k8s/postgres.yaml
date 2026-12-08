@@ -1,0 +1,74 @@
+# In-cluster PostgreSQL for the pure-Kubernetes stage (NOT used in the hybrid stage).
+# Storage: the PVC is satisfied by Minikube's default 'standard' StorageClass (hostPath provisioner),
+# so no separate PersistentVolume file is required. Data survives Pod deletion; it is lost only if the PVC is deleted.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: quiz-db-pvc
+  labels: {app: quiz-db}
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: quiz-db
+  labels: {app: quiz-db}
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate            # single writer on a ReadWriteOnce volume
+  selector:
+    matchLabels: {app: quiz-db}
+  template:
+    metadata:
+      labels: {app: quiz-db}
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:16-alpine
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_DB
+              valueFrom: {configMapKeyRef: {name: quiz-config, key: DB_NAME}}
+            - name: POSTGRES_USER
+              valueFrom: {secretKeyRef: {name: quiz-secret, key: DB_USER}}
+            - name: POSTGRES_PASSWORD
+              valueFrom: {secretKeyRef: {name: quiz-secret, key: DB_PASSWORD}}
+            - name: PGDATA
+              value: /var/lib/postgresql/data/pgdata
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/postgresql/data
+          readinessProbe:
+            exec:
+              command: ["sh", "-c", "pg_isready -U \"$POSTGRES_USER\" -d \"$POSTGRES_DB\""]
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            exec:
+              command: ["sh", "-c", "pg_isready -U \"$POSTGRES_USER\" -d \"$POSTGRES_DB\""]
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: 500m, memory: 512Mi}
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: quiz-db-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: quiz-db
+  labels: {app: quiz-db}
+spec:
+  selector: {app: quiz-db}
+  ports:
+    - port: 5432
+      targetPort: 5432

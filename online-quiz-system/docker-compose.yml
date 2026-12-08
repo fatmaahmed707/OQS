@@ -1,0 +1,45 @@
+name: online-quiz-system
+
+services:
+  quiz-db:
+    image: postgres:16-alpine          # multi-arch (arm64 + amd64)
+    container_name: quiz-db
+    environment:
+      POSTGRES_DB: ${DB_NAME:?set DB_NAME in .env}
+      POSTGRES_USER: ${DB_USER:?set DB_USER in .env}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+    volumes:
+      - quiz-db-data:/var/lib/postgresql/data
+    networks: [quiz-net]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+
+  quiz-app:
+    build: .
+    image: quiz-app:latest
+    container_name: quiz-app
+    env_file: .env
+    environment:
+      DB_HOST: quiz-db                 # service name on the Docker network, not localhost
+      DB_PORT: "5432"
+      SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY in .env}
+    ports:
+      - "${APP_PORT:-8080}:8000"
+    depends_on:
+      quiz-db:
+        condition: service_healthy     # wait for readiness, not just container start
+    networks: [quiz-net]
+    restart: unless-stopped
+
+networks:
+  quiz-net:
+    name: quiz-net
+
+volumes:
+  quiz-db-data:
+    name: quiz-db-data

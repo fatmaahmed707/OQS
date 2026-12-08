@@ -1,0 +1,18 @@
+# Hybrid stage: app Pods in Kubernetes, PostgreSQL on the Ubuntu VM.
+# Same ConfigMap name as k8s/configmap.yaml, so applying this file simply replaces DB_HOST.
+# Do NOT apply k8s/postgres.yaml in this stage.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: quiz-config
+  labels: {app: quiz}
+data:
+  DB_HOST: "REPLACE_WITH_VM_IP"     # or host.minikube.internal when using the SSH-tunnel workaround
+  DB_PORT: "5432"
+  DB_NAME: "quizdb"
+  FLASK_ENV: "production"
+  LOG_LEVEL: "INFO"
+  RUN_DB_INIT: "true"
+  SEED_SAMPLE_DATA: "true"
+  ADMIN_USERNAME: "admin"
+  ADMIN_EMAIL: "admin@example.com"

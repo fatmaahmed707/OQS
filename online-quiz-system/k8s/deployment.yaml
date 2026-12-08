@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: quiz-app
+  labels: {app: quiz-app}
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: quiz-app}
+  template:
+    metadata:
+      labels: {app: quiz-app}
+    spec:
+      containers:
+        - name: quiz-app
+          image: quiz-app:latest
+          # The image is built locally and loaded into Minikube (see DEPLOYMENT.md), so never pull.
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef: {name: quiz-config}
+            - secretRef: {name: quiz-secret}
+          startupProbe:            # tolerates the DB wait + schema init at boot (up to ~2 min)
+            httpGet: {path: /api/health, port: 8000}
+            periodSeconds: 3
+            failureThreshold: 40
+          readinessProbe:          # only receives traffic when PostgreSQL answers
+            httpGet: {path: /api/ready, port: 8000}
+            periodSeconds: 5
+            timeoutSeconds: 3
+          livenessProbe:           # restarts the container if the process hangs
+            httpGet: {path: /api/health, port: 8000}
+            periodSeconds: 10
+            timeoutSeconds: 3
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: 500m, memory: 384Mi}
+          securityContext:
+            allowPrivilegeEscalation: false

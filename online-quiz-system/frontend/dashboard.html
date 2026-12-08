@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard - Quiz System</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+<h1 id="welcome">Dashboard</h1><div id="message"></div>
+<div class="stats"><div class="card stat"><b id="stat-attempts">-</b>Attempts</div><div class="card stat"><b id="stat-avg">-</b>Average score</div><div class="card stat"><b id="stat-best">-</b>Best score</div></div>
+<div class="actions"><a class="btn" href="quizzes.html">Browse quizzes</a><a class="btn secondary" href="results.html">All my results</a></div>
+<h2>Recent attempts</h2><div id="recent"></div>
+</main>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script src="js/student.js"></script>
+<script>initDashboard();</script>
+</body>
+</html>

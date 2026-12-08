@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Take quiz - Quiz System</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+<h1 id="quiz-title">Quiz</h1><div id="message"></div>
+<div class="card"><p class="muted" id="progress"></p><div id="qnav" class="qnav"></div><div id="question-stage"></div>
+<div class="actions"><button id="prev-btn" class="btn secondary" type="button">Previous</button><button id="next-btn" class="btn secondary" type="button">Next</button><button id="submit-btn" class="btn" type="button">Submit answers</button></div></div>
+</main>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script src="js/student.js"></script>
+<script>initQuiz();</script>
+</body>
+</html>

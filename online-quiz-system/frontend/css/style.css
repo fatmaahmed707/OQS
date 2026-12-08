@@ -1,0 +1,61 @@
+:root{
+  --ink:#16243a; --ink-soft:#52607a; --paper:#f4f6fa; --card:#fff; --line:#d9dfea;
+  --brand:#1d4e89; --brand-dark:#143a69; --admin:#6b2d5c; --ok:#14774a; --ok-bg:#e3f4ea;
+  --bad:#b42318; --bad-bg:#fdeceb; --warn-bg:#fff4d6;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--paper);line-height:1.5}
+a{color:var(--brand)}
+header.site{background:var(--brand);color:#fff}
+body.admin header.site{background:var(--admin)}
+header.site .bar{max-width:1000px;margin:auto;padding:.7rem 1rem;display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;align-items:center}
+header.site .brand{font-weight:700;font-size:1.1rem;margin-right:auto}
+header.site nav{display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:center}
+header.site a{color:#fff;text-decoration:none}
+header.site a:hover,header.site a.active{text-decoration:underline}
+.role-badge{background:rgba(255,255,255,.2);border-radius:4px;padding:.1rem .5rem;font-size:.85rem}
+main{max-width:1000px;margin:1.5rem auto;padding:0 1rem}
+h1{font-size:1.6rem;margin:.2rem 0 1rem}
+h2{font-size:1.2rem;margin:1.5rem 0 .6rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem 1.2rem;margin-bottom:1rem}
+.narrow{max-width:420px;margin:2.5rem auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-bottom:1rem}
+.stat b{display:block;font-size:1.8rem}
+.muted{color:var(--ink-soft)}
+label{display:block;margin:.8rem 0 .25rem;font-weight:600}
+input[type=text],input[type=email],input[type=password],textarea,select{width:100%;padding:.55rem .7rem;border:1px solid var(--line);border-radius:6px;font:inherit;background:#fff}
+textarea{min-height:90px}
+input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid #8db4e6;outline-offset:1px}
+.btn{display:inline-block;padding:.5rem 1rem;border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:6px;font:inherit;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--brand-dark)}
+.btn.secondary{background:#fff;color:var(--brand)}
+.btn.danger{background:var(--bad);border-color:var(--bad)}
+.btn.small{padding:.25rem .6rem;font-size:.9rem}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.alert{padding:.6rem .9rem;border-radius:6px;margin:.8rem 0}
+.alert.error{background:var(--bad-bg);color:var(--bad)}
+.alert.ok{background:var(--ok-bg);color:var(--ok)}
+.alert.info{background:var(--warn-bg)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card)}
+th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#eef1f7;font-size:.9rem}
+.choice{display:flex;gap:.6rem;align-items:flex-start;padding:.6rem .8rem;border:1px solid var(--line);border-radius:6px;margin:.5rem 0;cursor:pointer;background:#fff;font-weight:400}
+.choice input{margin-top:.25rem}
+.choice.selected{border-color:var(--brand);background:#eaf1fb}
+.choice.right{border-color:var(--ok);background:var(--ok-bg)}
+.choice.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.qnav{display:flex;flex-wrap:wrap;gap:.4rem;margin:.8rem 0}
+.qnav button{width:2.2rem;height:2.2rem;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;font:inherit}
+.qnav button.answered{background:#eaf1fb;border-color:var(--brand)}
+.qnav button.current{background:var(--brand);color:#fff}
+.score{font-size:2.6rem;font-weight:700}
+.pill{display:inline-block;padding:.05rem .5rem;border-radius:999px;font-size:.8rem;background:#eef1f7}
+.pill.on{background:var(--ok-bg);color:var(--ok)}
+.pill.off{background:var(--bad-bg);color:var(--bad)}
+.choice-row{display:grid;grid-template-columns:auto 1fr;gap:.5rem;align-items:center;margin:.4rem 0}
+.hidden{display:none!important}
+@media(max-width:600px){h1{font-size:1.35rem}.score{font-size:2rem}}
