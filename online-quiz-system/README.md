@@ -1,4 +1,5 @@
 # Online Quiz System - Cloud Computing deployment workload
+[![Architecture diagram of fatmaahmed707/oqs](https://gitdiagram.com/fatmaahmed707/oqs/diagram.png)](https://gitdiagram.com/fatmaahmed707/oqs?utm_source=readme&utm_medium=picture)
 
 A deliberately small three-component application (static frontend, Flask REST API, PostgreSQL) used as the
 **workload** for comparing four deployment approaches: **VM, Docker, Kubernetes, Hybrid (DB on VM + app in Kubernetes)**.
